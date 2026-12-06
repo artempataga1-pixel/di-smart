@@ -313,7 +313,7 @@ export function CheckoutForm({ ordersEnabled, notificationsReady = true }: { ord
         {ordersEnabled && (
           <p className="text-sm text-[var(--color-text)]">
             {STORE_TERMS.callback} ({SITE.managerHours}): подтвердим наличие и договоримся о доставке.
-            Оплата на сайте не нужна — наличными или картой при получении.
+            Оплата на сайте не нужна — наличными или картой.
           </p>
         )}
 

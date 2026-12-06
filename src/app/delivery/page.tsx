@@ -38,7 +38,7 @@ export default function DeliveryPage() {
           <p className="mt-2 text-[var(--color-muted)]">
             Оставьте заявку через корзину или напишите нам. {STORE_TERMS.callback} ({SITE.managerHours}),
             подтвердим наличие и договоримся о доставке. Оплата на сайте не нужна —
-            вы платите наличными или картой при получении.
+            оплата наличными или картой.
           </p>
         </section>
 

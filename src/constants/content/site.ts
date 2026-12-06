@@ -27,7 +27,7 @@ export const SELLER = {
 export const STORE_TERMS = {
   warrantyMonths: 12,
   warranty: "Гарантия 12 месяцев на всю технику",
-  payment: "Оплата наличными или картой при получении",
+  payment: "Оплата наличными или картой",
   deliveryMinsk: "По Минску в пределах МКАД — бесплатно, в день заказа",
   deliveryBelarus: "По Беларуси — 20 BYN, на следующий день, до двери",
   deliveryTimeNote: "Точное время доставки менеджер сообщит после оформления заказа.",

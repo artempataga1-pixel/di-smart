@@ -24,6 +24,14 @@ export function ProductContacts({ message }: { message?: string }) {
         {SITE.phone}
       </a>
       <SocialLinks singleRow message={message} />
+      <a
+        href="https://www.instagram.com/stories/highlights/17845435106879729/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-flex text-sm text-[var(--color-accent-ink)] underline-offset-2 hover:underline"
+      >
+        Отзывы покупателей в Instagram →
+      </a>
     </section>
   );
 }

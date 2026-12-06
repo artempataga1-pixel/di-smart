@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactInfoCard } from "@/components/contacts/ContactInfoCard";
+import { InstagramReviews } from "@/components/reviews/InstagramReviews";
 import { ContactsVideoBackground } from "@/components/contacts/ContactsVideoBackground";
 import { SITE } from "@/constants/content/site";
 
@@ -21,6 +22,10 @@ export default function ContactsPage() {
 
         <div className="mt-8 max-w-md">
           <ContactInfoCard />
+        </div>
+
+        <div className="mt-8 max-w-3xl">
+          <InstagramReviews compact />
         </div>
       </div>
     </div>

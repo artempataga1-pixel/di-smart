@@ -7,6 +7,7 @@ import { getHeroMedia, getStorefront } from "@/lib/storefront";
 import { HeroVideo } from "@/components/storefront/HeroVideo";
 import { PromoTile } from "@/components/storefront/PromoTile";
 import { HomeCategoryAnchor } from "@/components/home/HomeCategoryAnchor";
+import { InstagramReviews } from "@/components/reviews/InstagramReviews";
 import styles from "@/components/storefront/storefront.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -46,6 +47,7 @@ export default async function HomePage() {
       <div className={`${styles.heading} ${styles.headingCentered}`}><h2 id="devices">Категории</h2><p>Для работы, творчества и для себя</p></div>
       <div className={styles.grid}>{categories.map(category => <PromoTile key={category.slug} category title={category.name} subtitle={CATEGORY_TAGLINES[category.slug] ?? "Все модели категории — с ценами и наличием."} image={category.image ?? category.products.find(product => product.image)?.image ?? null} href={`/catalog/${category.slug}`} />)}</div>
     </section>
+    <div className="mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-14"><InstagramReviews /></div>
     <section className={styles.catalogCta}><h2>Весь каталог</h2><p>Все устройства, конфигурации и актуальные цены в одном месте.</p><Link className={styles.primary} href="/catalog">Смотреть все устройства</Link></section>
     {flagships.length > 0 && <section id="flagships" className={styles.section} aria-labelledby="flagships-heading">
       <div className={`${styles.heading} ${styles.headingCentered}`}><h2 id="flagships-heading">Флагманы</h2><p>Познакомьтесь поближе.</p></div>
