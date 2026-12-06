@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
-import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { Minus, Plus, ShieldCheck, ShoppingBag, Truck, Wallet } from "lucide-react";
+import { STORE_TERMS } from "@/constants/content/site";
 import type { Availability, ProductDetail } from "@/lib/catalog";
 import { Price } from "@/components/ui/Price";
 import { useCart } from "@/lib/cart-context";
@@ -30,7 +31,6 @@ export function ProductInfo({
   product,
   modelSelector,
   priceByn,
-  priceKind,
   availability,
   needsSelection,
   variantId,
@@ -74,24 +74,25 @@ export function ProductInfo({
 
       <div data-testid="product-price">
         <Price price={priceByn} size="lg" />
-        {priceByn > 0 && priceKind === "MARKET_ESTIMATE" && (
-          <p className="mt-1 text-sm text-[var(--color-muted)]">Ориентировочная цена · уточните у менеджера</p>
-        )}
-      </div>
-
-      <p className="text-sm">
-        {needsSelection ? (
-          <span className="text-[var(--color-muted)]">Выберите конфигурацию</span>
-        ) : inStock ? (
-          priceKind === "VERIFIED_SHOP" ? (
+        <p className="mt-2 text-sm">
+          {needsSelection ? (
+            <span className="text-[var(--color-muted)]">Выберите конфигурацию</span>
+          ) : inStock ? (
             <span className="text-[var(--color-success)]">В наличии</span>
           ) : (
-            <span className="text-[var(--color-muted)]">Наличие уточним при оформлении</span>
-          )
-        ) : (
-          <span className="text-[var(--color-warning)]">Нет в наличии</span>
-        )}
-      </p>
+            <span className="text-[var(--color-warning)]">Нет в наличии</span>
+          )}
+        </p>
+      </div>
+
+      {/* Полоса доверия: условия, подтверждённые владельцем магазина. */}
+      <ul className="flex flex-col gap-1.5 rounded-[var(--radius-sm)] bg-[var(--color-surface-soft)]/60 px-4 py-3 text-sm text-[var(--color-text)]" aria-label="Условия покупки">
+        <li className="flex items-start gap-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-[var(--color-accent-ink)]" aria-hidden="true" />{STORE_TERMS.warranty}</li>
+        <li className="flex items-start gap-2"><Wallet className="mt-0.5 size-4 shrink-0 text-[var(--color-accent-ink)]" aria-hidden="true" />{STORE_TERMS.payment}</li>
+        <li className="flex items-start gap-2"><Truck className="mt-0.5 size-4 shrink-0 text-[var(--color-accent-ink)]" aria-hidden="true" />
+          <span>{STORE_TERMS.deliveryMinsk}; {STORE_TERMS.deliveryBelarus.replace("По Беларуси", "по Беларуси")}. {STORE_TERMS.deliveryTimeNote}</span>
+        </li>
+      </ul>
 
       {modelSelector}
 
@@ -203,7 +204,7 @@ export function ProductInfo({
 
         {priceByn > 0 && (
           <p className="col-span-2 text-[13px] leading-snug text-[var(--color-muted)]">
-            Оплата на сайте не нужна: вы оставляете заявку, менеджер связывается с вами и согласует оплату и доставку.
+            Оплата на сайте не нужна: вы оставляете заявку, мы перезваниваем в течение 15 минут (с 9:00 до 21:00) и согласуем доставку.
           </p>
         )}
 

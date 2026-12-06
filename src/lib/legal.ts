@@ -1,5 +1,5 @@
 /** Версия опубликованных условий и политики, подтверждаемая в заявке. */
-export const LEGAL_DOCUMENT_VERSION = "2026-09-29.2";
+export const LEGAL_DOCUMENT_VERSION = "2026-12-03.1";
 
 export function hasRequiredLegalAcknowledgments(value: Record<string, unknown>): boolean {
   return value.termsAccepted === true &&

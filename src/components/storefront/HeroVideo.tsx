@@ -21,7 +21,7 @@ export function HeroVideo({ video, poster }: { video: string; poster: string }) 
     <div className={styles.heroCopy}>
       <h1 className="sr-only">Di-SMART — интернет-магазин электроники</h1>
       <p className={styles.heroMessage}>
-        <span>Apple, Samsung и Xiaomi.</span>
+        <span>Apple и Samsung.</span>
         <span className={styles.heroSubline}>Актуальные цены и наличие.</span>
       </p>
       <Link href="/catalog" prefetch className={styles.heroCta}>Смотреть каталог</Link>

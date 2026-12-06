@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { flagshipCampaigns } from "@/constants/content/flagships";
+import { CATALOG_GROUPS } from "@/constants/content/catalog-groups";
 import { FlagshipStories } from "@/components/storefront/FlagshipStories";
 import { getHeroMedia, getStorefront } from "@/lib/storefront";
 import { HeroVideo } from "@/components/storefront/HeroVideo";
@@ -20,7 +21,6 @@ const CATEGORY_TAGLINES: Record<string, string> = {
   "samsung-smartphones": "От базовых Galaxy до Ultra с S Pen.",
   "samsung-tablets": "DeX превращает экран в рабочий стол за одно касание.",
   "samsung-audio": "Звук Samsung для тех, кто уже выбрал Galaxy.",
-  "xiaomi-smartphones": "Флагманская камера Leica за разумные деньги.",
   laptops: "Тонкий корпус, полный рабочий день без розетки.",
   chargers: "Зарядки для дома, офиса и дороги.",
   cables: "Кабели для зарядки и передачи данных.",
@@ -29,7 +29,11 @@ const CATEGORY_TAGLINES: Record<string, string> = {
 };
 
 export default async function HomePage() {
-  const [categories, media] = await Promise.all([getStorefront(), getHeroMedia()]);
+  const [allCategories, media] = await Promise.all([getStorefront(), getHeroMedia()]);
+  // Главная показывает только разделы, которые есть в каталоге и меню:
+  // иначе покупатель видит, например, Xiaomi, а в каталоге его не находит.
+  const catalogSlugs = new Set(CATALOG_GROUPS.flatMap(group => group.categories.map(category => category.slug)));
+  const categories = allCategories.filter(category => catalogSlugs.has(category.slug));
   const products = categories.flatMap(category => category.products);
   const flagships = flagshipCampaigns.filter(campaign => !campaign.slug.startsWith("xiaomi-")).map(campaign => {
     const product = products.find(item => item.slug === campaign.slug);

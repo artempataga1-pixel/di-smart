@@ -41,9 +41,6 @@ export function FlagshipShowcase({ products }: { products: FlagshipShowcaseProdu
           <div className="mt-5">
             {current.priceIsFrom && <span className="mr-2 text-[var(--color-muted)]">от</span>}
             <Price price={current.priceByn} size="lg" />
-            {current.priceKind === "MARKET_ESTIMATE" && (
-              <p className="mt-1 text-sm text-[var(--color-muted)]">Ориентировочная цена · уточните у менеджера</p>
-            )}
           </div>
           <div className="mt-8">
             <PillCta href={productPath(current.slug)}>Смотреть товар</PillCta>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Phone, Clock } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { FOOTER_INFO_NAV } from "@/constants/content/nav";
-import { SITE } from "@/constants/content/site";
+import { SITE, SELLER } from "@/constants/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { CookiePreferencesButton } from "@/components/layout/CookieBanner";
 import type { NavBrand } from "@/lib/catalog";
@@ -77,8 +77,10 @@ export function Footer({ navBrands }: { navBrands: NavBrand[] }) {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-[var(--color-on-ink-muted)]/15 pt-6 text-xs text-[var(--color-on-ink-muted)] md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} {SITE.fullName}. Демо-версия сайта.</p>
-          <p>Цены и наличие носят ознакомительный характер.</p>
+          <div className="flex flex-col gap-1">
+            <p>© {new Date().getFullYear()} {SITE.fullName}. Продавец — {SELLER.name}, УНП {SELLER.unp}.</p>
+            <p>{SELLER.registration}.</p>
+          </div>
           <CookiePreferencesButton />
         </div>
       </div>

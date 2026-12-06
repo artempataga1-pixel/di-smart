@@ -50,9 +50,6 @@ export function ProductCard({ product }: { product: CatalogCardData }) {
 
         <div className="sm:hidden">{product.priceIsFrom && <span className="mr-1 text-xs text-[var(--color-muted)]">от</span>}<Price price={product.priceByn} size="sm" /></div>
         <div className="hidden sm:block">{product.priceIsFrom && <span className="mr-1 text-sm text-[var(--color-muted)]">от</span>}<Price price={product.priceByn} /></div>
-        {product.priceByn > 0 && product.priceKind === "MARKET_ESTIMATE" && (
-          <p className="text-xs leading-tight text-[var(--color-muted)]">Ориентировочная цена · уточните у менеджера</p>
-        )}
 
         <div className="mt-auto grid grid-cols-1 gap-2 pt-1 sm:grid-cols-[1fr_auto] sm:pt-2">
           <Link

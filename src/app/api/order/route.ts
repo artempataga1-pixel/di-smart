@@ -9,6 +9,7 @@ import {
   type TelegramDeliveryLog,
 } from "@/lib/telegram";
 import { isBelarusPhoneComplete } from "@/lib/phone";
+import { isOrderNotificationConfigured, orderMessageToPlainText, sendOrderEmail } from "@/lib/order-email";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
 
@@ -41,6 +42,13 @@ async function sendAndLogTelegram(order: OrderWithItems): Promise<TelegramDelive
     createdAt: order.createdAt,
   });
 
+  // Telegram и почта — параллельно; заявка считается доставленной, если
+  // дошла хотя бы до одного канала.
+  const emailPromise = sendOrderEmail(
+    `Новая заявка Di-SMART — ${order.name}, ${order.totalByn.toNumber()} BYN`,
+    orderMessageToPlainText(text),
+  );
+
   let log: TelegramDeliveryLog;
   try {
     log = await broadcastOrderTelegramMessage(text);
@@ -57,6 +65,17 @@ async function sendAndLogTelegram(order: OrderWithItems): Promise<TelegramDelive
       chatIdsCount: 0,
       deliveredCount: 0,
       results: [],
+    };
+  }
+
+  const emailResults = await emailPromise;
+  if (emailResults.length > 0) {
+    log = {
+      ...log,
+      chatIdsConfigured: true,
+      chatIdsCount: log.chatIdsCount + emailResults.length,
+      deliveredCount: log.deliveredCount + emailResults.filter((r) => r.delivered).length,
+      results: [...log.results, ...emailResults],
     };
   }
 
@@ -173,7 +192,7 @@ async function handleOrder(request: NextRequest) {
   const requestOrderId = orderIdForRequest(body.idempotencyKey, name, phone, comment, rawItems);
   const existing = await loadOrder(requestOrderId);
   if (existing) {
-    if (existing.telegramSentAt || !isTelegramConfigured()) {
+    if (existing.telegramSentAt || !isOrderNotificationConfigured()) {
       return NextResponse.json({ ok: true, orderId: existing.id });
     }
     return telegramResultResponse(existing, await sendAndLogTelegram(existing));
@@ -233,7 +252,7 @@ async function handleOrder(request: NextRequest) {
     if (e && typeof e === "object" && "code" in e && e.code === "P2002") {
       const saved = await loadOrder(requestOrderId);
       if (saved) {
-        if (saved.telegramSentAt || !isTelegramConfigured()) return NextResponse.json({ ok: true, orderId: saved.id });
+        if (saved.telegramSentAt || !isOrderNotificationConfigured()) return NextResponse.json({ ok: true, orderId: saved.id });
         return NextResponse.json({ ok: false, orderId: saved.id, error: "telegram_delivery_failed" });
       }
     }

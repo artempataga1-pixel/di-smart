@@ -7,7 +7,7 @@ import { formatBelarusPhone, isBelarusPhoneComplete } from "@/lib/phone";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CartSummary } from "@/components/cart/CartSummary";
 import { OrderSuccess } from "@/components/cart/OrderSuccess";
-import { SITE } from "@/constants/content/site";
+import { SITE, STORE_TERMS } from "@/constants/content/site";
 import { EmptyCartState } from "@/components/cart/EmptyCartState";
 import { LEGAL_DOCUMENT_VERSION } from "@/lib/legal";
 
@@ -20,7 +20,7 @@ const PENDING_ORDER_STORAGE_KEY = "di-smart-pending-order-id";
 const PENDING_ORDER_MESSAGE =
   "Заявка сохранена, но не получилось уведомить менеджера. Повторите отправку уведомления.";
 
-export function CheckoutForm({ ordersEnabled }: { ordersEnabled: boolean }) {
+export function CheckoutForm({ ordersEnabled, notificationsReady = true }: { ordersEnabled: boolean; notificationsReady?: boolean }) {
   const { items, resolvedItems, isResolving, itemCount, subtotal, clearCart, resolveError, refreshCart } = useCart();
   const submittingRef = useRef(false);
   const requestKeyRef = useRef<string | null>(null);
@@ -312,16 +312,20 @@ export function CheckoutForm({ ordersEnabled }: { ordersEnabled: boolean }) {
 
         {ordersEnabled && (
           <p className="text-sm text-[var(--color-text)]">
-            После отправки менеджер позвонит вам, чтобы подтвердить наличие, цену и доставку. Звоним {SITE.managerHours}.
-            Оплата на сайте не нужна.
+            {STORE_TERMS.callback} ({SITE.managerHours}): подтвердим наличие и договоримся о доставке.
+            Оплата на сайте не нужна — наличными или картой при получении.
           </p>
         )}
 
-        <p className="text-xs text-[var(--color-muted)]">
-          Это тестовая версия сайта. Указывайте только свои контактные данные:
-          заявка сохраняется в базе и может передаваться менеджеру через бот.
-          Оплата не производится.
-        </p>
+        {/* Пока уведомления о заявках (Telegram/почта) не подключены, заявку
+         * никто не увидит сразу — честно предупреждаем об этом. */}
+        {!notificationsReady && (
+          <p className="text-xs text-[var(--color-muted)]">
+            Это тестовая версия сайта. Указывайте только свои контактные данные:
+            заявка сохраняется в базе и может передаваться менеджеру через бот.
+            Оплата не производится.
+          </p>
+        )}
       </form>
     </div>
   );

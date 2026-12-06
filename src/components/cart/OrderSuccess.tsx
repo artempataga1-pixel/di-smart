@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
-import { SITE } from "@/constants/content/site";
+import { SITE, STORE_TERMS } from "@/constants/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export function OrderSuccess({ orderId, telegramConfigured = true }: { orderId: string; telegramConfigured?: boolean }) {
@@ -15,7 +15,7 @@ export function OrderSuccess({ orderId, telegramConfigured = true }: { orderId: 
       <p className="break-words text-lg font-medium tabular-nums text-[var(--color-text)]">№ {orderId}</p>
       <p className="break-words text-[var(--color-muted)]">
         {telegramConfigured
-          ? `Менеджер позвонит вам, чтобы подтвердить наличие, цену и доставку. Звоним ${SITE.managerHours}; заявки, оставленные ночью, обрабатываем утром.`
+          ? `${STORE_TERMS.callback}, чтобы подтвердить наличие и доставку. Звоним ${SITE.managerHours}; заявки, оставленные ночью, обрабатываем утром. ${STORE_TERMS.deliveryTimeNote}`
           : "Уведомления в Telegram пока не настроены. Заявка доступна в админке."}
       </p>
 
